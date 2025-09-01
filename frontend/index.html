@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Assistant - Interface Moderne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-database"></i>
+                    <span class="logo-text">SQL Assistant</span>
+                </div>
+                <button class="toggle-sidebar-btn" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i>
+                <span class="new-chat-text">Nouvelle conversation</span>
+            </button>
+
+            <div class="conversations-section">
+                <div class="section-title">
+                    <span class="section-text">Conversations récentes</span>
+                </div>
+                <div class="conversations" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-controls">
+                    <button class="control-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                        <span class="control-text">Mode sombre</span>
+                    </button>
+                    <button class="control-btn" id="schemaBtn">
+                        <i class="fas fa-table"></i>
+                        <span class="control-text">Voir le schéma</span>
+                    </button>
+                    <button class="control-btn" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span class="control-text">Paramètres</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1 class="chat-title">Assistant SQL</h1>
+                    <p class="chat-subtitle">Posez vos questions en langage naturel</p>
+                </div>
+                <div class="header-actions" style="display: none;">
+                    <button class="action-btn" id="clearChatBtn" title="Effacer la conversation">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="action-btn" id="exportBtn" title="Exporter">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-container" id="chatContainer">
+                <div class="messages" id="messages">
+                    <!-- Welcome message -->
+                    <div class="message assistant">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-author">Assistant SQL</span>
+                                <span class="message-time">Maintenant</span>
+                            </div>
+                            <div class="message-body">
+                                <p>Bonjour ! Je suis votre assistant SQL intelligent. Posez-moi des questions sur vos données et je les convertirai automatiquement en requêtes SQL optimisées.</p>
+                                
+                                <div class="example-questions">
+                                    <p><strong>Exemples de questions :</strong></p>
+                                    <div class="question-chips">
+                                        <button class="question-chip" data-question="Combien de clients avons-nous ?">
+                                            Combien de clients avons-nous ?
+                                        </button>
+                                        <button class="question-chip" data-question="Quel est le chiffre d'affaires total ?">
+                                            Quel est le chiffre d'affaires total ?
+                                        </button>
+                                        <button class="question-chip" data-question="Top 5 des produits les plus vendus">
+                                            Top 5 des produits les plus vendus
+                                        </button>
+                                        <button class="question-chip" data-question="Liste des employés du département IT">
+                                            Liste des employés du département IT
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <div class="input-field-container">
+                        <textarea 
+                            id="userInput" 
+                            class="input-field" 
+                            placeholder="Tapez votre question ici..."
+                            rows="1"
+                            autofocus
+                        ></textarea>
+                        <button id="sendBtn" class="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span class="input-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            Appuyez sur Entrée pour envoyer, Shift+Entrée pour une nouvelle ligne
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Schema Modal -->
+    <div id="schemaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schéma de la Base de Données</h2>
+                <button class="close-btn" id="closeSchemaModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="schemaContent" class="modal-body">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Chargement du schéma...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Traitement de votre requête...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
